@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import { getPapers } from '../data/papers';
+import Base from '../layouts/Base.astro';
+import { topics } from '../data/topics';
+import { existsSync } from 'node:fs';
+
+// A photo is used when public/people/<id>.jpg exists; otherwise initials.
+const photo = (id: string) => (existsSync(`public/people/${id}.jpg`) ? `/people/${id}.jpg` : null);
+
+const papers = await getPapers();
+const people = (await getCollection('people'))
+  .filter((p) => p.id !== 'me')
+  .map((p) => ({ ...p, papers: papers.filter((x) => x.data.authors.includes(p.id)) }))
+  .filter((p) => p.papers.length > 0)
+  .sort((a, b) => b.papers.length - a.papers.length || a.data.name.localeCompare(b.data.name));
+
+const initials = (n: string) => n.split(/[\s-]+/).filter((w) => /^[A-ZÉ]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+// Avatar colour = theme of the latest joint paper, so the grid echoes the paper colour code.
+const colour = (p: (typeof people)[number]) => topics[p.papers[0].data.topic].color;
+const groups = [
+  ['PhD advisors', people.filter((p) => p.data.role === 'PhD advisor')],
+  ['Collaborators', people.filter((p) => p.data.role !== 'PhD advisor')],
+] as const;
+---
+<Base title="People" description="Advisors and co-authors of Yann de Mont-Marin, with links to their pages and our joint papers.">
+  <div class="wrap">
+    <section>
+      <h1>People</h1>
+      <p class="sub">Everyone I have published with. The number is how many papers we wrote together.</p>
+      {groups.map(([label, list]) => (
+        <>
+          <h2>{label}</h2>
+          <ul class="grid">
+            {list.map((p) => (
+              <li>
+                {photo(p.id)
+                  ? <img class="av" src={photo(p.id)} alt="" width="48" height="48" loading="lazy" />
+                  : <span class="av" style={`background:${colour(p)}`} aria-hidden="true">{initials(p.data.name)}</span>}
+                <span class="txt">
+                  {p.data.url ? <a href={p.data.url}>{p.data.name}</a> : <span class="n">{p.data.name}</span>}
+                  {p.data.affiliation && <span class="aff">{p.data.affiliation}</span>}
+                  <span class="cnt" title={p.papers.map((x) => x.data.title).join('\n')}>
+                    {p.papers.length} paper{p.papers.length > 1 ? 's' : ''}:{' '}
+                    {p.papers.map((x, i) => <><a href={`/#${x.id}`}>{x.data.short}</a>{i < p.papers.length - 1 && ', '}</>)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <p class="credit">Photos come from each person's homepage or GitHub profile. Jean-Paul Laumond: <a href="https://commons.wikimedia.org/wiki/File:Jean-Paul_Laumond_-_May_2018.jpg">Aquadarius</a>, CC BY-SA 4.0, via Wikimedia Commons.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  h1 { font-size: 34px; margin: 28px 0 6px; }
+  h2 { margin-top: 34px; font-size: 22px; }
+  .grid { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px 24px; }
+  li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 600 16px var(--sans); object-fit: cover; background: var(--soft); }
+  .credit { margin-top: 40px; font-size: 13px; color: var(--mute); }
+  .credit a { color: var(--mute); text-decoration: underline; }
+  .txt { display: flex; flex-direction: column; font-size: 15px; line-height: 1.4; }
+  .txt > a, .n { font-weight: 600; color: var(--ink); }
+  .txt > a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .txt > a:hover { color: var(--link); }
+  .aff { color: var(--mute); }
+  .cnt { color: var(--mute); font-size: 13px; margin-top: 2px; }
+  .cnt a { color: var(--mute); text-decoration: underline; text-decoration-color: var(--line); }
+</style>

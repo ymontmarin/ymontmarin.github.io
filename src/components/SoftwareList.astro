@@ -1,0 +1,15 @@
+---
+import RepoCard from './RepoCard.astro';
+import { software, condaForgePackages, repoInfo } from '../data/software';
+interface Props { all?: boolean; }
+// Most-starred first, using the star counts read from GitHub at build time.
+const list = (await Promise.all(
+  (Astro.props.all ? software : software.filter((s) => s.selected))
+    .map(async (s) => ({ ...s, info: await repoInfo(s.repo, s.fallback) })),
+)).sort((a, b) => b.info.stars - a.info.stars);
+---
+<p class="sub">I maintain these open-source libraries, and I am a <a href="https://conda-forge.org/">conda-forge</a> maintainer of {condaForgePackages} packages.</p>
+<div class="repos">{list.map(({ repo, name, info }) => <RepoCard repo={repo} name={name} info={info} />)}</div>
+<style>
+  .repos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+</style>

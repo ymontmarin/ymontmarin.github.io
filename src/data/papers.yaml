@@ -1,0 +1,145 @@
+# Newest first. Authors are ids from people.yaml ('me' = Yann).
+# `equal` lists authors with equal contribution (rendered with *).
+# `teaser` is an image in public/teasers/ (svg, png, gif or mp4 poster).
+# `selected: true` puts the paper on the home page; /papers/ always lists everything.
+# `note` is an optional extra line under the venue.
+# `type` (article, inproceedings, misc, phdthesis) drives the BibTeX entry behind the Cite button;
+# add `bibtex: |` with a full entry to override the generated one.
+
+- id: iklayer
+  title: "IKLayer: A Differentiable Inverse Kinematics Layer for Whole-Body Control"
+  short: IKLayer
+  authors: [scheffler, me, schmid, carpentier]
+  type: misc
+  venue: Preprint
+  year: 2026
+  topic: motion
+  teaser: iklayer.svg
+  selected: true
+  links:
+    Preprint: https://hal.science/hal-05778276v1/file/IKLayer__A_Differentiable_Inverse_Kinematics_Layer_for_Whole_Body_Control.pdf
+
+- id: otretarget
+  title: "OTRetarget: Joint Robot and Object Motion Retargeting via Optimal Transport"
+  short: OTRetarget
+  authors: [besset, carn, carecchio, tordjman, schramm, me, carpentier, sathya]
+  equal: [besset, carn]
+  type: misc
+  venue: Preprint
+  year: 2026
+  topic: motion
+  teaser: otretarget.svg
+  selected: true
+  links:
+    Preprint: https://arxiv.org/pdf/2609.36602
+    Project page: https://simple-robotics.github.io/publications/otretarget/
+
+- id: diffsim
+  title: Highly-Efficient Differentiable Simulation for Robotics
+  short: Differentiable simulation
+  authors: [lelidec, montaut, me, schramm, bire, carpentier]
+  equal: [lelidec, montaut, me]
+  type: misc
+  venue: Preprint
+  year: 2026
+  topic: contact
+  teaser: diffsim.svg
+  selected: true
+  links:
+    Preprint: https://arxiv.org/pdf/2409.07107
+
+- id: matrix-free
+  title: "Matrix-Free Delassus Operations: Scalable and Memory-Efficient Algorithms"
+  short: Matrix-free Delassus
+  authors: [sathya, montaut, me, carpentier]
+  type: article
+  venue: IEEE Robotics and Automation Letters
+  year: 2026
+  topic: contact
+  teaser: matrix-free.svg
+  selected: true
+  links:
+    Paper: https://hal.science/hal-05457476v1/file/RAL___Matrix_free_Delassus_Computation.pdf
+
+- id: conic
+  title: On the Conic Complementarity of Planar Contacts
+  short: Conic complementarity
+  authors: [me, montaut, ponce, hebert, carpentier]
+  type: inproceedings
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  year: 2026
+  topic: contact
+  teaser: conic.svg
+  selected: true
+  links:
+    Preprint: https://arxiv.org/pdf/2509.25999
+
+- id: turnpikes
+  title: Geodesic Turnpikes for Robot Motion Planning
+  short: Geodesic turnpikes
+  authors: [me, hebert, ponce]
+  type: inproceedings
+  venue: Workshop on the Algorithmic Foundations of Robotics (WAFR)
+  year: 2024
+  topic: geometry
+  teaser: turnpikes.svg
+  selected: true
+  links:
+    Paper: https://inria.hal.science/hal-04522485/document
+
+- id: phd-thesis
+  title: Geometry and Metric Structures of Configuration Spaces for Robotic Motion Planning
+  short: PhD thesis
+  authors: [me]
+  type: phdthesis
+  venue: École normale supérieure (PSL)
+  year: 2024
+  topic: geometry
+  teaser: thesis.svg
+  selected: true
+  note: Advised by Jean Ponce, Jean-Paul Laumond and Martial Hebert.
+  links:
+    Thesis: https://theses.hal.science/tel-05748732
+
+- id: bursts
+  title: Fine Dense Alignment of Image Bursts through Camera Pose and Depth Estimation
+  short: Burst alignment
+  authors: [lecouat, me, bodrito, mairal, ponce]
+  equal: [lecouat, me, bodrito]
+  type: misc
+  venue: Preprint
+  year: 2023
+  topic: learning
+  teaser: bursts.svg
+  selected: true
+  links:
+    Preprint: https://arxiv.org/pdf/2312.05190.pdf
+
+- id: swept-volume
+  title: A Minimum Swept-Volume Metric Structure for Configuration Space
+  short: Swept-volume metric
+  authors: [me, ponce, laumond]
+  type: inproceedings
+  venue: IEEE International Conference on Robotics and Automation (ICRA)
+  year: 2023
+  topic: geometry
+  teaser: swept-volume.svg
+  selected: true
+  links:
+    Paper: https://ieeexplore.ieee.org/document/10161367
+
+- id: spherical
+  title: Spherical Perspective on Learning with Normalization Layers
+  short: Spherical perspective
+  authors: [roburin, me, bursuc, marlet, perez, aubry]
+  equal: [roburin, me]
+  type: article
+  venue: Neurocomputing
+  year: 2022
+  topic: learning
+  teaser: spherical.svg
+  selected: true
+  links:
+    Paper: https://www.sciencedirect.com/science/article/pii/S092523122200159X
+    Code: https://github.com/ymontmarin/adamsrt
+    Project page: https://imagine.enpc.fr/~roburins/spherical_persp/

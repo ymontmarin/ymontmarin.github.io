@@ -1,0 +1,59 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Authors from './Authors.astro';
+import { getCollection } from 'astro:content';
+import { topics } from '../data/topics';
+import { bibtex } from '../data/bibtex';
+interface Props { paper: CollectionEntry<'papers'>; }
+const { id, data: p } = Astro.props.paper;
+const people = Object.fromEntries((await getCollection('people')).map((x) => [x.id, x.data]));
+const bib = bibtex(Astro.props.paper, people);
+const venue = p.type === 'phdthesis' ? `PhD thesis, ${p.venue}` : p.venue;
+const t = topics[p.topic];
+const main = Object.values(p.links)[0];
+---
+<article class="paper" id={id} data-topic={p.topic} style={`--c:${t.color};--tint:${t.tint}`}>
+  <a class="thumb" href={main} tabindex="-1" aria-hidden="true"><img src={`/teasers/${p.teaser}`} alt="" loading="lazy" width="320" height="200" /></a>
+  <div class="body">
+    <h3><a href={main}>{p.title}</a></h3>
+    <p class="who"><Authors ids={p.authors} equal={p.equal} /></p>
+    <p class="where">{venue}, {p.year}{p.equal.length > 0 && <span class="eq"> · * equal contribution</span>}</p>
+    {p.note && <p class="note">{p.note}</p>}
+    {p.tldr && <p class="tldr">{p.tldr}</p>}
+    <p class="links">
+      {Object.entries(p.links).map(([label, href]) => <a href={href}>{label}</a>)}
+      <button type="button" data-cite={`bib-${id}`} aria-expanded="false" aria-controls={`bib-${id}`}>Cite</button>
+    </p>
+    <div class="bib" id={`bib-${id}`} hidden>
+      <pre>{bib}</pre>
+      <button type="button" data-copy={`bib-${id}`}>Copy</button>
+    </div>
+  </div>
+</article>
+<style>
+  .paper { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .thumb img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--tint); transition: transform .2s; filter: brightness(var(--dim)); }
+  .paper:hover .thumb img { transform: scale(1.02); }
+  h3 { font-size: 18px; margin: 2px 0 6px; }
+  h3 a { color: var(--ink); }
+  p { margin: 0 0 4px; font-size: 15px; color: var(--mute); }
+  .where { font-style: italic; }
+  .note { font-size: 14px; }
+  .eq { font-style: normal; font-size: 13px; }
+  .tldr { color: var(--ink); margin-top: 8px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .links a, .links button { font: 500 13px var(--sans); line-height: 1.6; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: none; cursor: pointer; }
+  .links a:hover, .links button:hover, .links button[aria-expanded='true'] { border-color: var(--c); color: var(--c); text-decoration: none; }
+  .bib { position: relative; margin-top: 10px; }
+  .bib pre { margin: 0; padding: 12px 14px; padding-right: 64px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); overflow-x: auto; white-space: pre; }
+  .bib button { position: absolute; top: 8px; right: 8px; font: 500 12px var(--sans); padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .bib button:hover { border-color: var(--mute); }
+  /* Phones: small thumbnail beside the title instead of a full-width image. */
+  @media (max-width: 620px) {
+    .paper { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 16px 0; }
+    .thumb img { border-radius: 5px; }
+    h3 { font-size: 16px; margin-top: 0; }
+    p { font-size: 14px; }
+    .links { margin-top: 8px; }
+  }
+</style>

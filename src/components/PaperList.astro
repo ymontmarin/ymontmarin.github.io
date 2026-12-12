@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PaperCard from './PaperCard.astro';
+import { topics } from '../data/topics';
+interface Props { papers: CollectionEntry<'papers'>[]; filters?: boolean; }
+const { papers, filters = false } = Astro.props;
+const used = new Set(papers.map((p) => p.data.topic));
+---
+{filters && (
+  <div class="filters" role="group" aria-label="Filter papers by theme">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    {Object.entries(topics).filter(([k]) => used.has(k as any)).map(([k, t]) => (
+      <button type="button" data-f={k} aria-pressed="false" style={`--c:${t.color}`}><span class="dot"></span>{t.label}</button>
+    ))}
+  </div>
+)}
+<div class="list">{papers.map((p) => <PaperCard paper={p} />)}</div>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .filters button { font: 500 14px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .filters button:hover { border-color: var(--mute); }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const cards = document.querySelectorAll<HTMLElement>('.paper');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.f;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.topic !== f));
+    }),
+  );
+  // Cite: show/hide the BibTeX block, and copy it.
+  document.addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement;
+    const cite = t.closest<HTMLButtonElement>('[data-cite]');
+    if (cite) {
+      const box = document.getElementById(cite.dataset.cite!)!;
+      box.hidden = !box.hidden;
+      cite.setAttribute('aria-expanded', String(!box.hidden));
+    }
+    const copy = t.closest<HTMLButtonElement>('[data-copy]');
+    if (copy) {
+      const text = document.getElementById(copy.dataset.copy!)!.querySelector('pre')!.textContent ?? '';
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Select & copy'; }
+      setTimeout(() => (copy.textContent = 'Copy'), 1800);
+    }
+  });
+</script>

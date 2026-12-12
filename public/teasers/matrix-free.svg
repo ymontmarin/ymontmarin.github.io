@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e0532b"/></marker></defs>
+<rect width="320" height="200" fill="#fdeee8"/>
+<g fill="#e0532b" fill-opacity=".16"><rect x="22" y="20" width="11" height="11"/><rect x="35" y="20" width="11" height="11"/><rect x="48" y="20" width="11" height="11"/><rect x="61" y="20" width="11" height="11"/><rect x="22" y="33" width="11" height="11"/><rect x="35" y="33" width="11" height="11"/><rect x="48" y="33" width="11" height="11"/><rect x="61" y="33" width="11" height="11"/><rect x="22" y="46" width="11" height="11"/><rect x="35" y="46" width="11" height="11"/><rect x="48" y="46" width="11" height="11"/><rect x="61" y="46" width="11" height="11"/><rect x="22" y="59" width="11" height="11"/><rect x="35" y="59" width="11" height="11"/><rect x="48" y="59" width="11" height="11"/><rect x="61" y="59" width="11" height="11"/></g>
+<path d="M18 74 L76 16" stroke="#e0532b" stroke-width="3"/>
+<path d="M60 170 H262" stroke="#1d2130" stroke-width="2.5"/>
+<path d="M290 26 V122" stroke="#1d2130" stroke-width="2.5"/>
+<g stroke="#1d2130" stroke-width="6"><path d="M148 72 L118 118 L100 164"/><path d="M172 72 L204 118 L222 164"/><path d="M184 56 L232 46 L282 66"/></g>
+<rect x="134" y="42" width="52" height="32" rx="7" fill="#fff" stroke="#1d2130" stroke-width="2.5"/>
+<g fill="#fff" stroke="#1d2130" stroke-width="2.5"><circle cx="118" cy="118" r="6"/><circle cx="204" cy="118" r="6"/><circle cx="232" cy="46" r="6"/></g>
+<g fill="#e0532b"><circle cx="100" cy="166" r="6"/><circle cx="222" cy="166" r="6"/><circle cx="286" cy="67" r="6"/></g>
+<path d="M134 88 C120 108 108 130 96 146" stroke="#e0532b" stroke-width="2.5" marker-end="url(#h)" transform="translate(-14 -4)"/>
+<path d="M240 148 C232 128 222 108 204 90" stroke="#e0532b" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#h)" transform="translate(14 -4)"/>
+</svg>

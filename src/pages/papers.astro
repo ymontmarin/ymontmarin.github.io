@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperList from '../components/PaperList.astro';
+import { getPapers } from '../data/papers';
+import { getCollection } from 'astro:content';
+const papers = await getPapers();
+const people = Object.fromEntries((await getCollection('people')).map((x) => [x.id, x.data.name]));
+// Structured data: the list of papers, for search engines.
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: papers.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': p.data.type === 'phdthesis' ? 'Thesis' : 'ScholarlyArticle',
+      headline: p.data.title,
+      author: p.data.authors.map((a) => ({ '@type': 'Person', name: people[a] ?? a })),
+      datePublished: String(p.data.year),
+      url: Object.values(p.data.links)[0],
+      ...(p.data.venue !== 'Preprint' && { isPartOf: p.data.venue }),
+    },
+  })),
+};
+---
+<Base jsonld={jsonld} title="Papers" description="All papers by Yann de Mont-Marin, by theme: geometry and planning, contact and simulation, motion and control, learning and vision.">
+  <div class="wrap">
+    <section>
+      <h1>Papers</h1>
+      <p class="sub">Everything, newest first. Also on <a href="https://scholar.google.com/citations?user=jFEhgPAAAAAJ&hl=en">Google Scholar</a>.</p>
+      <PaperList papers={papers} filters />
+    </section>
+  </div>
+</Base>
+<style>h1 { font-size: 34px; margin: 28px 0 6px; }</style>

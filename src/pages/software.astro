@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import SoftwareList from '../components/SoftwareList.astro';
+---
+<Base title="Software" description="Open-source robotics software maintained by Yann de Mont-Marin.">
+  <div class="wrap">
+    <section>
+      <h1>Software</h1>
+      <SoftwareList all />
+    </section>
+  </div>
+</Base>
+<style>h1 { font-size: 34px; margin: 28px 0 6px; }</style>

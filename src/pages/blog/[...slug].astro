@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import BlogIndex from '../../components/BlogIndex.astro';
+import { minutes } from '../../data/reading';
+import { BLOG_ENABLED } from '../../data/site';
+
+// Builds /blog/ (list) and /blog/<post>/ — only when the blog is enabled.
+// In dev, draft posts stay reachable by URL even while the blog is off.
+export async function getStaticPaths() {
+  const dev = import.meta.env.DEV;
+  const posts = await getCollection('blog', (p) => dev || !p.data.draft);
+  if (!BLOG_ENABLED && !dev) return [];
+  const list = BLOG_ENABLED ? [{ params: { slug: undefined }, props: { post: undefined } }] : [];
+  return [...list, ...posts.map((post) => ({ params: { slug: post.id }, props: { post } }))];
+}
+const { post } = Astro.props;
+const { Content } = post ? await render(post) : { Content: null };
+const date = post?.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{!post ? <BlogIndex /> : (
+<Base title={post.data.title} description={post.data.description}>
+  <article class="wrap post">
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="meta">{date} · {minutes(post.body ?? '')} min read{post.data.draft && ' · draft'}</p>
+    </header>
+    <div class="prose">{Content && <Content />}</div>
+    {BLOG_ENABLED && <p class="back"><a href="/blog/">← All posts</a></p>}
+  </article>
+</Base>
+)}
+<style>
+  .post { max-width: 720px; }
+  h1 { font-size: 36px; margin: 32px 0 8px; }
+  .meta { color: var(--mute); font-size: 14px; margin: 0 0 32px; }
+  .prose { font: 18px/1.7 var(--serif); }
+  .prose :global(h2) { font-size: 24px; margin: 40px 0 10px; }
+  .prose :global(pre) { font-size: 14px; padding: 16px; border-radius: 8px; overflow-x: auto; }
+  .prose :global(img), .prose :global(figure) { margin: 28px 0; }
+  .prose :global(.katex-display) { overflow-x: auto; overflow-y: hidden; }
+  .back { margin-top: 48px; font-size: 15px; }
+</style>

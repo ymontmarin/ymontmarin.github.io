@@ -1,0 +1,18 @@
+---
+// Prints an author list, linking every co-author that has a url in people.yaml.
+import { getCollection } from 'astro:content';
+interface Props { ids: string[]; equal?: string[]; }
+const { ids, equal = [] } = Astro.props;
+const people = Object.fromEntries((await getCollection('people')).map((p) => [p.id, p.data]));
+const list = ids.map((id) => ({ id, p: people[id] ?? { short: id }, star: equal.includes(id) }));
+---
+<span class="authors">{list.map(({ id, p, star }, i) => (
+  <>{id === 'me'
+      ? <strong>{p.short}</strong>
+      : p.url ? <a href={p.url}>{p.short}</a> : <span>{p.short}</span>}{star && '*'}{i < list.length - 1 && ', '}</>
+))}</span>
+<style>
+  .authors a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .authors a:hover { color: var(--link); text-decoration-color: currentColor; }
+  strong { color: var(--ink); font-weight: 600; }
+</style>

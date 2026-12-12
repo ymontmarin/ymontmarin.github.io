@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e0532b"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1d2130" fill-opacity=".45"/></marker></defs>
+<rect width="320" height="200" fill="#fdeee8"/>
+<path d="M20 168 H300" stroke="#1d2130" stroke-width="2.5"/>
+<path d="M266 168 V118" stroke="#1d2130" stroke-width="2.5"/><path d="M266 118 L290 127 L266 136 Z" fill="#e0532b"/>
+<path d="M52 146 Q124 30 192 160" stroke="#1d2130" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="184" y="146" width="20" height="20" rx="2" stroke="#1d2130" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 4" transform="rotate(12 194 156)"/>
+<path d="M52 146 Q150 -10 250 160" stroke="#e0532b" stroke-width="3"/>
+<g stroke="#1d2130" stroke-width="2"><rect x="102" y="72" width="18" height="18" rx="2" fill="#e0532b" fill-opacity=".3" transform="rotate(25 111 81)"/><rect x="141" y="62" width="18" height="18" rx="2" fill="#e0532b" fill-opacity=".55" transform="rotate(50 150 71)"/><rect x="185" y="81" width="18" height="18" rx="2" fill="#e0532b" fill-opacity=".8" transform="rotate(75 194 90)"/></g>
+<rect x="238" y="146" width="22" height="22" rx="2" fill="#e0532b" stroke="#1d2130" stroke-width="2.5"/>
+<rect x="34" y="146" width="22" height="22" rx="2" fill="#fff" stroke="#1d2130" stroke-width="2.5"/>
+<path d="M58 140 L76 116" stroke="#1d2130" stroke-opacity=".45" stroke-width="2.5" marker-end="url(#g)"/>
+<path d="M58 140 L84 100" stroke="#e0532b" stroke-width="3" marker-end="url(#h)"/>
+<path d="M200 184 Q222 192 238 184" stroke="#e0532b" stroke-width="2" stroke-dasharray="3 4" marker-end="url(#h)"/>
+</svg>

@@ -1,0 +1,31 @@
+# Co-authors. `short` is how the name prints in author lists.
+# Add `url` and the name becomes a link everywhere (paper cards and People page).
+
+me: { name: Yann de Mont-Marin, short: Y de Mont-Marin, bib: "de Mont-Marin, Yann" }
+
+# PhD advisors
+ponce: { name: Jean Ponce, short: J Ponce, url: "https://www.di.ens.fr/~ponce/", affiliation: ENS-PSL / NYU, role: PhD advisor }
+hebert: { name: Martial Hebert, short: M Hebert, url: "https://www.ri.cmu.edu/ri-faculty/martial-hebert/", affiliation: Carnegie Mellon University, role: PhD advisor }
+laumond: { name: Jean-Paul Laumond, short: JP Laumond, url: "https://fr.wikipedia.org/wiki/Jean-Paul_Laumond", affiliation: LAAS-CNRS (1953–2021), role: PhD advisor }
+
+# Collaborators
+carpentier: { name: Justin Carpentier, short: J Carpentier, url: "https://jcarpent.github.io", affiliation: Inria Paris }
+schmid: { name: Cordelia Schmid, short: C Schmid, url: "https://cordeliaschmid.github.io/", affiliation: Inria Paris }
+montaut: { name: Louis Montaut, short: L Montaut, url: "https://lmontaut.github.io/", affiliation: Inria Paris }
+sathya: { name: Ajay Suresha Sathya, short: AS Sathya, url: "https://www.ajaysathya.com", affiliation: Inria Paris }
+schramm: { name: Fabian Schramm, short: F Schramm, url: "https://fabinsch.github.io/", affiliation: Inria Paris }
+scheffler: { name: Mathis Scheffler, short: M Scheffler, url: "https://scholar.google.com/citations?user=yTYwL0oAAAAJ", affiliation: Inria Paris }
+besset: { name: Guillaume Besset, short: G Besset, url: "https://www.linkedin.com/in/guillaume-besset/", affiliation: Inria Paris }
+carn: { name: Erwann Carn, short: E Carn, url: "https://www.linkedin.com/in/erwann-carn/", affiliation: Inria Paris }
+carecchio: { name: Timothée Carecchio, short: T Carecchio, url: "https://www.linkedin.com/in/timoth%C3%A9e-carecchio/", affiliation: Inria Paris }
+tordjman: { name: Valentin Tordjman-Levavasseur, short: V Tordjman-Levavasseur, url: "https://www.linkedin.com/in/valentin-tordjman-levavasseur-b5245a21b/", affiliation: Inria Paris }
+bire: { name: Emilien Biré, short: E Biré }
+lelidec: { name: Quentin Le Lidec, short: Q Le Lidec, bib: "Le Lidec, Quentin", url: "https://quentinll.github.io/" }
+lecouat: { name: Bruno Lecouat, short: B Lecouat, url: "https://bruno-31.github.io" }
+bodrito: { name: Théo Bodrito, short: T Bodrito, url: "https://theobdt.github.io" }
+mairal: { name: Julien Mairal, short: J Mairal, url: "https://lear.inrialpes.fr/people/mairal/", affiliation: Inria Grenoble }
+roburin: { name: Simon Roburin, short: S Roburin, url: "https://kdoublerotor.github.io/personal-homepage/" }
+bursuc: { name: Andrei Bursuc, short: A Bursuc, url: "https://abursuc.github.io/", affiliation: valeo.ai }
+marlet: { name: Renaud Marlet, short: R Marlet, url: "https://imagine.enpc.fr/~marletr/", affiliation: ENPC / valeo.ai }
+perez: { name: Patrick Pérez, short: P Pérez, url: "https://ptrckprz.github.io/" }
+aubry: { name: Mathieu Aubry, short: M Aubry, url: "https://mathieuaubry.github.io", affiliation: ENPC }
